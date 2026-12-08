@@ -1,0 +1,593 @@
+<html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Mechanics | MarketVerse</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .tm-page {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 22px 60px;
+            color: #e8f0f5;
+        }
+
+        .tm-hero {
+            text-align: center;
+            padding: 45px 15px;
+        }
+
+        .tm-hero .tag {
+            color: #00e6a0;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        .tm-hero h1 {
+            font-size: 38px;
+            margin: 15px 0;
+        }
+
+        .tm-hero h1 span {
+            color: #00e6a0;
+        }
+
+        .tm-hero p {
+            color: #a9b8c8;
+            line-height: 1.7;
+        }
+
+        .tm-section {
+            background: #111c2d;
+            border: 1px solid #263b50;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 22px 0;
+        }
+
+        .tm-section h2 {
+            color: #00e6a0;
+            margin-bottom: 15px;
+        }
+
+        .tm-section h3 {
+            color: #00d9d9;
+            margin: 18px 0 9px;
+        }
+
+        .tm-section p,
+        .tm-section li {
+            color: #b7c5d3;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .tm-section ul {
+            padding-left: 22px;
+        }
+
+        .tm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .tm-table th,
+        .tm-table td {
+            border: 1px solid #304257;
+            padding: 12px;
+            text-align: left;
+            color: #c5d2df;
+            font-size: 14px;
+        }
+
+        .tm-table th {
+            color: #00e6a0;
+            background: #17283b;
+        }
+
+        .tm-example {
+            background: #0a2630;
+            border-left: 4px solid #00e6a0;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 7px;
+        }
+
+        .tm-example p {
+            color: #c5d2df;
+        }
+
+        .tm-highlight {
+            color: #00e6a0;
+            font-weight: bold;
+        }
+
+        .tm-warning {
+            background: #30251c;
+            border-left: 4px solid #f0ae55;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 7px;
+            color: #e8c99d;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .tm-calculator {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tm-calculator label {
+            color: #b7c5d3;
+            font-size: 14px;
+        }
+
+        .tm-calculator input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            background: #081321;
+            border: 1px solid #344b60;
+            border-radius: 7px;
+            color: white;
+            font-size: 15px;
+        }
+
+        .tm-button {
+            background: #00e6a0;
+            color: #07131c;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .tm-button:hover {
+            background: #00ffff;
+        }
+
+        .tm-result {
+            display: none;
+            background: #0a2630;
+            border: 1px solid #00e6a0;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 9px;
+            line-height: 1.9;
+        }
+
+        .tm-result strong {
+            color: #00e6a0;
+        }
+
+        .tm-footer {
+            text-align: center;
+            color: #8192a5;
+            padding: 25px 10px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .tm-hero h1 {
+                font-size: 28px;
+            }
+
+            .tm-calculator {
+                grid-template-columns: 1fr;
+            }
+
+            .tm-table {
+                font-size: 12px;
+            }
+
+            .tm-section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="tm-page">
+
+    <header class="tm-hero">
+        <p class="tag">TRADING EDUCATION</p>
+        <h1>Trade <span>Mechanics</span></h1>
+        <p>
+            Understand how stock orders work, how stop-loss protects
+            against potential losses, and how traders manage entries and exits.
+        </p>
+    </header>
+
+    <!-- SECTION 1 -->
+
+    <section class="tm-section">
+        <h2>01. Understanding Stock Orders</h2>
+
+        <p>
+            A stock order is an instruction given to a broker to buy or sell
+            shares under specified conditions.
+        </p>
+
+        <table class="tm-table">
+            <tr>
+                <th>Order Type</th>
+                <th>Meaning</th>
+                <th>Example</th>
+            </tr>
+            <tr>
+                <td>Market Order</td>
+                <td>Attempts to execute immediately at the best available price.</td>
+                <td>Buy at the current available market price.</td>
+            </tr>
+            <tr>
+                <td>Limit Order</td>
+                <td>Executes only at your specified price or better.</td>
+                <td>Buy at ₹490 or lower.</td>
+            </tr>
+            <tr>
+                <td>Stop-Loss Order</td>
+                <td>Activates an exit order when a trigger condition is reached.</td>
+                <td>Trigger a sell order if price falls to ₹480.</td>
+            </tr>
+            <tr>
+                <td>GTT</td>
+                <td>A broker facility that triggers an order when a specified condition is met.</td>
+                <td>Set a future buy condition at ₹470.</td>
+            </tr>
+        </table>
+
+        <div class="tm-warning">
+            Market orders do not guarantee the displayed price.
+            Limit orders may not execute if the market does not reach
+            the specified price.
+        </div>
+    </section>
+
+    <!-- SECTION 2 -->
+
+    <section class="tm-section">
+        <h2>02. Stop-Loss (SL)</h2>
+
+        <p>
+            A stop-loss is an order strategy used to control potential losses
+            by planning an exit if the stock price moves against your position.
+        </p>
+
+        <div class="tm-example">
+            <h3>Example</h3>
+            <p>Buying price: ₹500</p>
+            <p>Stop-loss trigger: ₹480</p>
+            <p>Planned difference: ₹20 per share</p>
+            <p>
+                If the trigger is reached and the order executes at ₹480,
+                the gross loss is ₹20 per share.
+            </p>
+        </div>
+
+        <h3>Why do traders use stop-loss?</h3>
+        <ul>
+            <li>To control potential losses.</li>
+            <li>To follow a planned exit strategy.</li>
+            <li>To reduce emotional decision-making.</li>
+            <li>To avoid depending entirely on constant price monitoring.</li>
+        </ul>
+
+        <div class="tm-warning">
+            A stop-loss does not guarantee a maximum loss. Sudden price gaps
+            and market volatility can result in execution at a different price.
+        </div>
+    </section>
+
+    <!-- SECTION 3 -->
+
+    <section class="tm-section">
+        <h2>03. Trigger Price vs Limit Price</h2>
+
+        <p>
+            These two prices have different functions in a stop-loss limit order.
+        </p>
+
+        <table class="tm-table">
+            <tr>
+                <th>Trigger Price</th>
+                <th>Limit Price</th>
+            </tr>
+            <tr>
+                <td>Activates the conditional order.</td>
+                <td>Sets the minimum acceptable selling price.</td>
+            </tr>
+            <tr>
+                <td>Determines when the order becomes active.</td>
+                <td>Determines the price at which it can execute.</td>
+            </tr>
+        </table>
+
+        <div class="tm-example">
+            <h3>Example: Stop-Loss Sell Limit</h3>
+            <p>Buying price: ₹500</p>
+            <p>Trigger price: ₹480</p>
+            <p>Limit price: ₹478</p>
+            <p>
+                When the stock reaches ₹480, a sell limit order at ₹478
+                is activated. It can execute at ₹478 or higher.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 4 -->
+
+    <section class="tm-section">
+        <h2>04. SL-L vs SL-M</h2>
+
+        <p>
+            Stop-loss orders can work differently depending on whether
+            they use a limit price or a market order.
+        </p>
+
+        <h3>SL-L: Stop-Loss Limit</h3>
+        <ul>
+            <li>Uses a trigger price and a limit price.</li>
+            <li>Gives control over the minimum selling price.</li>
+            <li>May remain unexecuted if the market moves below the limit price.</li>
+        </ul>
+
+        <h3>SL-M: Stop-Loss Market</h3>
+        <ul>
+            <li>Uses a trigger price to activate a market order.</li>
+            <li>Attempts to sell at the best available market price.</li>
+            <li>Actual execution price may be lower than the trigger price.</li>
+        </ul>
+
+        <div class="tm-warning">
+            SL-M availability depends on broker and exchange rules.
+            Check the order types supported by your broker.
+        </div>
+    </section>
+
+    <!-- SECTION 5 -->
+
+    <section class="tm-section">
+        <h2>05. Target Price</h2>
+
+        <p>
+            A target price is the price at which a trader plans to sell
+            a stock to book a potential profit.
+        </p>
+
+        <div class="tm-example">
+            <h3>Example</h3>
+            <p>Buying price: ₹500</p>
+            <p>Target price: ₹550</p>
+            <p>Quantity: 10 shares</p>
+            <p class="tm-highlight">
+                Gross potential profit = (₹550 - ₹500) × 10 = ₹500
+            </p>
+            <p>Actual profit will depend on execution price and applicable charges.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 6 -->
+
+    <section class="tm-section">
+        <h2>06. GTT – Good Till Triggered</h2>
+
+        <p>
+            GTT is a broker-provided facility that lets users set a future
+            price condition for an order. The broker monitors the condition
+            and attempts to place the order when it is met.
+        </p>
+
+        <div class="tm-example">
+            <h3>Example: Buying at a Lower Price</h3>
+            <p>Current stock price: ₹500</p>
+            <p>Your preferred buying price: ₹470</p>
+            <p>GTT trigger price: ₹470</p>
+            <p>Limit price: ₹468</p>
+            <p>
+                If the trigger condition is met, the broker attempts
+                to place a buy limit order at ₹468.
+            </p>
+        </div>
+
+        <h3>Common uses of GTT</h3>
+        <ul>
+            <li>Planning a purchase at a preferred price.</li>
+            <li>Setting a future sell condition.</li>
+            <li>Preparing orders without constantly watching prices.</li>
+        </ul>
+
+        <div class="tm-warning">
+            GTT is not a guarantee of execution. Its validity, trigger
+            conditions and order placement rules depend on the broker.
+        </div>
+    </section>
+
+    <!-- SECTION 7 -->
+
+    <section class="tm-section">
+        <h2>07. OCO – One Cancels the Other</h2>
+
+        <p>
+            OCO is an order facility that links two conditions, usually
+            a profit target and a stop-loss. When one order executes,
+            the other is cancelled according to the broker's rules.
+        </p>
+
+        <div class="tm-example">
+            <h3>Example</h3>
+            <p>Buying price: ₹500</p>
+            <p>Profit target: ₹550</p>
+            <p>Stop-loss trigger: ₹480</p>
+            <p>
+                The trader plans both an exit for potential profit
+                and an exit to control potential loss.
+            </p>
+        </div>
+
+        <div class="tm-warning">
+            OCO availability and exact behaviour depend on the broker
+            and the supported order product.
+        </div>
+    </section>
+
+    <!-- SECTION 8 -->
+
+    <section class="tm-section">
+        <h2>08. Essential Trading Terms</h2>
+
+        <table class="tm-table">
+            <tr><th>Term</th><th>Meaning</th></tr>
+            <tr><td>Entry Price</td><td>Price at which you buy a stock.</td></tr>
+            <tr><td>Exit Price</td><td>Price at which you sell a stock.</td></tr>
+            <tr><td>Slippage</td><td>Difference between expected and actual execution price.</td></tr>
+            <tr><td>Volatility</td><td>How much and how quickly a stock price changes.</td></tr>
+            <tr><td>Liquidity</td><td>How easily a stock can be bought or sold.</td></tr>
+            <tr><td>Bid Price</td><td>Highest price buyers are offering.</td></tr>
+            <tr><td>Ask Price</td><td>Lowest price sellers are accepting.</td></tr>
+            <tr><td>Spread</td><td>Difference between bid and ask prices.</td></tr>
+            <tr><td>Risk–Reward Ratio</td><td>Comparison between potential loss and potential profit.</td></tr>
+        </table>
+    </section>
+
+    <!-- SECTION 9: INTERACTIVE CALCULATOR -->
+
+    <section class="tm-section">
+        <h2>09. Interactive Trade Calculator</h2>
+
+        <p>
+            Enter sample values to calculate the potential profit,
+            potential loss and risk–reward ratio of a hypothetical trade.
+        </p>
+
+        <div class="tm-calculator">
+
+            <label>
+                Buying Price (₹)
+                <input type="number" id="buyPrice" placeholder="Example: 500" min="0">
+            </label>
+
+            <label>
+                Stop-Loss Price (₹)
+                <input type="number" id="stopPrice" placeholder="Example: 480" min="0">
+            </label>
+
+            <label>
+                Target Price (₹)
+                <input type="number" id="targetPrice" placeholder="Example: 550" min="0">
+            </label>
+
+            <label>
+                Number of Shares
+                <input type="number" id="quantity" placeholder="Example: 10" min="1">
+            </label>
+
+        </div>
+
+        <button class="tm-button" onclick="calculateTrade()">
+            Calculate Trade
+        </button>
+
+        <div class="tm-result" id="result"></div>
+    </section>
+
+    <!-- SECTION 10 -->
+
+    <section class="tm-section">
+        <h2>10. What Should You Remember?</h2>
+
+        <ul>
+            <li>Understand an order before placing it.</li>
+            <li>Know the difference between trigger and limit prices.</li>
+            <li>Plan your potential loss before entering a trade.</li>
+            <li>Never assume a stop-loss guarantees an exact exit price.</li>
+            <li>Check your broker's GTT and OCO rules.</li>
+            <li>Consider charges and taxes when calculating returns.</li>
+        </ul>
+
+        <div class="tm-example">
+            <p class="tm-highlight">
+                Smart trading is not just about choosing when to buy.
+                It is also about understanding how and when an order executes.
+            </p>
+        </div>
+    </section>
+
+    <div class="tm-footer">
+        © 2026 MarketVerse | Learn. Research. Understand.
+        <br><br>
+        Educational content only. Not investment advice.
+    </div>
+
+</div>
+
+<script>
+function calculateTrade() {
+
+    const buy = Number(document.getElementById("buyPrice").value);
+    const stop = Number(document.getElementById("stopPrice").value);
+    const target = Number(document.getElementById("targetPrice").value);
+    const quantity = Number(document.getElementById("quantity").value);
+
+    const result = document.getElementById("result");
+
+    if (
+        !Number.isFinite(buy) ||
+        !Number.isFinite(stop) ||
+        !Number.isFinite(target) ||
+        !Number.isFinite(quantity) ||
+        buy <= 0 ||
+        stop <= 0 ||
+        target <= 0 ||
+        quantity <= 0 ||
+        stop >= buy ||
+        target <= buy ||
+        !Number.isInteger(quantity)
+    ) {
+        result.style.display = "block";
+        result.innerHTML =
+            "Please enter valid values. The stop-loss must be below the buying price, and the target must be above it.";
+        return;
+    }
+
+    const potentialLoss = (buy - stop) * quantity;
+    const potentialProfit = (target - buy) * quantity;
+    const ratio = potentialProfit / potentialLoss;
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <strong>Trade Calculation Results</strong><br><br>
+
+        Investment Value: ₹${(buy * quantity).toFixed(2)}<br>
+
+        Potential Gross Profit: ₹${potentialProfit.toFixed(2)}<br>
+
+        Potential Gross Loss: ₹${potentialLoss.toFixed(2)}<br>
+
+        Risk–Reward Ratio: 1 : ${ratio.toFixed(2)}<br><br>
+
+        <strong>Interpretation:</strong><br>
+        For every ₹1 of planned risk, the potential reward is
+        ₹${ratio.toFixed(2)}.
+        <br><br>
+        <small>
+        These are hypothetical values, excluding charges, taxes
+        and slippage. Actual execution and returns are not guaranteed.
+        </small>
+    `;
+}
+</script>
+
+</body>
+</html>

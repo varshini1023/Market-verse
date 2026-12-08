@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Tools | MarketVerse</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080f1c;
+    color: #e8f0fa;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid #26364a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #00e6a0;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header a {
+    color: #00e6a0;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 40px auto;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    color: #00e6a0;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #aab9ca;
+    line-height: 1.7;
+}
+
+.tool-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.tool-nav button {
+    background: #142338;
+    border: 1px solid #30445c;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.tool-nav button:hover,
+.tool-nav button.active {
+    background: #00a879;
+    border-color: #00e6a0;
+    color: #06131a;
+}
+
+.tool-section {
+    display: none;
+    background: #101d30;
+    border: 1px solid #263c54;
+    border-radius: 13px;
+    padding: 28px;
+    margin-bottom: 30px;
+}
+
+.tool-section.active {
+    display: block;
+}
+
+.tool-section h2 {
+    color: #00e6a0;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #aab9ca;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #c8d6e5;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    background: #091525;
+    color: white;
+    border: 1px solid #344a64;
+    border-radius: 6px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #00e6a0;
+}
+
+.action-btn {
+    background: #00d69a;
+    color: #06131a;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.action-btn:hover {
+    background: #00ffff;
+}
+
+.result {
+    background: #172b40;
+    border-left: 4px solid #00e6a0;
+    padding: 18px;
+    border-radius: 6px;
+    margin-top: 22px;
+    line-height: 1.8;
+    display: none;
+}
+
+.result strong {
+    color: #00e6a0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #30445c;
+}
+
+th {
+    color: #00e6a0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.company-result {
+    margin-top: 20px;
+}
+
+.holding-list {
+    margin-top: 20px;
+}
+
+.holding {
+    background: #172b40;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.delete-btn {
+    background: #a83b48;
+    color: white;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.positive {
+    color: #00e6a0;
+}
+
+.negative {
+    color: #ff7777;
+}
+
+.note {
+    color: #8fa1b5;
+    font-size: 13px;
+    margin-top: 17px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #8293a8;
+    padding: 30px;
+    border-top: 1px solid #26364a;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .tool-section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MarketVerse</div>
+    <a href="index.html">← Back to Home</a>
+</header>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Financial Tools</h1>
+        <p>Calculate investments, compare companies and understand your portfolio.<br>
+        Simple tools to help you explore financial decisions.</p>
+    </div>
+
+    <div class="tool-nav">
+        <button class="active" onclick="showTool('investment',this)">Investment Calculator</button>
+        <button onclick="showTool('sip',this)">SIP Calculator</button>
+        <button onclick="showTool('portfolio',this)">Portfolio Summary</button>
+        <button onclick="showTool('pnl',this)">Profit & Loss</button>
+        <button onclick="showTool('brokerage',this)">Brokerage Calculator</button>
+    </div>
+
+    <!-- INVESTMENT CALCULATOR -->
+
+    <section class="tool-section active" id="investment">
+
+        <h2>Investment Calculator</h2>
+       <p class="description">
+      <strong>What is it?</strong><br>
+       An Investment Calculator estimates how much your one-time investment
+          could grow over a period of time.<br><br>
+       <strong>Example:</strong> Invest ₹20,000 today and estimate its
+         value after 5 years at an expected annual return of 12%.
+      </p>
+        <div class="input-grid">
+            <div>
+                <label>Investment Amount (₹)</label>
+                <input type="number" id="invAmount" placeholder="Example: 10000" min="0">
+            </div>
+
+            <div>
+                <label>Expected Annual Return (%)</label>
+                <input type="number" id="invRate" placeholder="Example: 12" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Investment Period (Years)</label>
+                <input type="number" id="invYears" placeholder="Example: 5" min="0" step="any">
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="calculateInvestment()">Calculate Investment</button>
+
+        <div class="result" id="invResult"></div>
+
+        <p class="note">This is an illustrative estimate using annual compounding, not a guaranteed return.</p>
+    </section>
+
+
+    <!-- SIP CALCULATOR -->
+
+    <section class="tool-section" id="sip">
+
+        <h2>SIP Calculator</h2>
+        <p class="description">
+        <strong>What is it?</strong><br>
+      SIP stands for Systematic Investment Plan. It allows you to invest a fixed amount regularly, usually every month, in a mutual fund.<br><br>
+      <strong>Example:</strong> Invest ₹2,000 every month for 5 years and estimate how much your investment could grow.
+    </p>
+        <div class="input-grid">
+            <div>
+                <label>Monthly Investment (₹)</label>
+                <input type="number" id="sipAmount" placeholder="Example: 2000" min="0">
+            </div>
+
+            <div>
+                <label>Expected Annual Return (%)</label>
+                <input type="number" id="sipRate" placeholder="Example: 12" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Investment Period (Years)</label>
+                <input type="number" id="sipYears" placeholder="Example: 10" min="0" step="any">
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="calculateSIP()">Calculate SIP</button>
+
+        <div class="result" id="sipResult"></div>
+
+        <p class="note">Assumes monthly investments at the end of each month and a constant monthly return derived from the annual rate. Actual mutual fund returns vary.</p>
+    </section>
+
+
+
+    <!-- PORTFOLIO SUMMARY -->
+
+    <section class="tool-section" id="portfolio">
+
+        <h2>Portfolio Summary</h2>
+          <p class="description">
+    <strong>What is it?</strong><br>
+    A portfolio is a collection of investments you own, such as stocks. This tool helps you track how much money you invested and how much your holdings are currently worth.<br><br>
+    <strong>Example:</strong> If you buy 5 shares of a company at ₹200 each, your total investment is ₹1,000. If the current price becomes ₹250, your holdings are worth ₹1,250.
+</p>
+        <div class="input-grid">
+            <div>
+                <label>Company / Stock Name</label>
+                <input type="text" id="stockName" placeholder="Example: TCS">
+            </div>
+
+            <div>
+                <label>Number of Shares</label>
+                <input type="number" id="stockQty" placeholder="Example: 10" min="1" step="1">
+            </div>
+
+            <div>
+                <label>Buying Price per Share (₹)</label>
+                <input type="number" id="buyPrice" placeholder="Example: 3000" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Current Price per Share (₹)</label>
+                <input type="number" id="currentPrice" placeholder="Example: 3200" min="0" step="any">
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="addStock()">Add Holding</button>
+
+        <div class="result" id="portfolioSummary"></div>
+
+        <div class="holding-list" id="holdingList"></div>
+
+        <p class="note">
+            Your holdings are saved in this browser using Local Storage.
+            Current prices must be updated manually.
+        </p>
+    </section>
+
+
+    <!-- PROFIT AND LOSS -->
+
+    <section class="tool-section" id="pnl">
+
+        <h2>Profit & Loss Calculator</h2>
+        <p class="description">
+    <strong>What is it?</strong><br>
+    This calculator helps you find out whether you made a profit or a loss when selling shares.<br><br>
+    <strong>Example:</strong> You buy 10 shares at ₹100 each and sell them at ₹120 each. Your total profit is ₹200, before charges and taxes.
+</p>
+
+        <div class="input-grid">
+            <div>
+                <label>Buying Price per Share (₹)</label>
+                <input type="number" id="pBuy" placeholder="Example: 500" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Selling Price per Share (₹)</label>
+                <input type="number" id="pSell" placeholder="Example: 550" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Number of Shares</label>
+                <input type="number" id="pQty" placeholder="Example: 10" min="1" step="1">
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="calculatePnL()">Calculate Profit / Loss</button>
+
+        <div class="result" id="pnlResult"></div>
+
+        <p class="note">This calculation excludes brokerage, taxes and other charges.</p>
+    </section>
+
+
+    <!-- BROKERAGE CALCULATOR -->
+
+    <section class="tool-section" id="brokerage">
+
+        <h2>Brokerage Calculator</h2>
+        <p class="description">
+    <strong>What is it?</strong><br>
+    Brokerage is the fee charged by a stockbroker when you buy or sell shares. Other charges and taxes may also apply to a trade.<br><br>
+    <strong>Example:</strong> If you buy shares worth ₹5,000 and your broker charges a fee, this calculator helps estimate the total trading cost.
+</p>
+
+        <div class="input-grid">
+            <div>
+                <label>Buy Value (₹)</label>
+                <input type="number" id="buyValue" placeholder="Example: 5000" min="0">
+            </div>
+
+            <div>
+                <label>Sell Value (₹)</label>
+                <input type="number" id="sellValue" placeholder="Example: 5500" min="0">
+            </div>
+
+            <div>
+                <label>Brokerage Rate (%) per side</label>
+                <input type="number" id="brokerRate" value="0.03" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Maximum Brokerage per order (₹)</label>
+                <input type="number" id="brokerCap" value="20" min="0" step="any">
+            </div>
+
+            <div>
+                <label>Other Charges (₹)</label>
+                <input type="number" id="otherCharges" value="0" min="0" step="any">
+            </div>
+        </div>
+
+        <button class="action-btn" onclick="calculateBrokerage()">Calculate Charges</button>
+
+        <div class="result" id="brokerResult"></div>
+
+        <p class="note">
+            This is a simplified estimate. Enter your broker's actual rate and any additional charges.
+            Taxes and statutory charges may vary by segment, exchange and transaction date.
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    MarketVerse | Learn. Explore. Understand.
+</footer>
+
+
+<script>
+
+// SWITCH BETWEEN TOOLS
+
+function showTool(id, button) {
+    document.querySelectorAll(".tool-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tool-nav button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+}
+
+
+// COMMON HELPERS
+
+function getNumber(id) {
+    return Number(document.getElementById(id).value);
+}
+
+function money(value) {
+    return "₹" + value.toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
+function validPositive(...values) {
+    return values.every(value => Number.isFinite(value) && value > 0);
+}
+
+
+// INVESTMENT CALCULATOR
+
+function calculateInvestment() {
+
+    let amount = getNumber("invAmount");
+    let rate = getNumber("invRate");
+    let years = getNumber("invYears");
+
+    let result = document.getElementById("invResult");
+
+    if (
+        !Number.isFinite(amount) ||
+        !Number.isFinite(rate) ||
+        !Number.isFinite(years) ||
+        amount <= 0 ||
+        rate < 0 ||
+        rate > 100 ||
+        years <= 0 ||
+        years > 100
+    ) {
+        alert("Enter a valid amount, return between 0–100%, and period between 1–100 years.");
+        return;
+    }
+
+    let future = amount * Math.pow(1 + rate / 100, years);
+    let gain = future - amount;
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <strong>Estimated Future Value:</strong> ${money(future)}<br>
+        <strong>Amount Invested:</strong> ${money(amount)}<br>
+        <strong>Estimated Growth:</strong> ${money(gain)}
+    `;
+}
+
+// SIP CALCULATOR
+
+function calculateSIP() {
+
+    let monthly = getNumber("sipAmount");
+    let rate = getNumber("sipRate");
+    let years = getNumber("sipYears");
+
+    let result = document.getElementById("sipResult");
+
+    if (!validPositive(monthly, years) || !Number.isFinite(rate) || rate < 0) {
+        alert("Please enter valid SIP details.");
+        return;
+    }
+
+    let months = years * 12;
+    let monthlyRate = Math.pow(1 + rate / 100, 1 / 12) - 1;
+
+    let future;
+
+    if (monthlyRate === 0) {
+        future = monthly * months;
+    } else {
+        future = monthly * (
+            (Math.pow(1 + monthlyRate, months) - 1) /
+            monthlyRate
+        );
+    }
+
+    let invested = monthly * months;
+    let gain = future - invested;
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <strong>Estimated Future Value:</strong> ${money(future)}<br>
+        <strong>Total Invested:</strong> ${money(invested)}<br>
+        <strong>Estimated Growth:</strong> ${money(gain)}
+    `;
+}
+
+
+// PORTFOLIO SUMMARY
+
+let holdings = [];
+
+try {
+    holdings = JSON.parse(localStorage.getItem("marketVerseHoldings")) || [];
+    if (!Array.isArray(holdings)) holdings = [];
+} catch (error) {
+    holdings = [];
+}
+
+function saveHoldings() {
+    localStorage.setItem("marketVerseHoldings", JSON.stringify(holdings));
+}
+
+function addStock() {
+
+    let name = document.getElementById("stockName").value.trim();
+    let qty = getNumber("stockQty");
+    let buy = getNumber("buyPrice");
+    let current = getNumber("currentPrice");
+
+    if (!name || !validPositive(qty, buy) ||
+        !Number.isFinite(current) || current < 0 ||
+        !Number.isInteger(qty)) {
+        alert("Please enter valid stock details. Share quantity must be a whole number.");
+        return;
+    }
+
+    holdings.push({
+        name: name,
+        qty: qty,
+        buy: buy,
+        current: current
+    });
+
+    saveHoldings();
+    displayPortfolio();
+
+    document.getElementById("stockName").value = "";
+    document.getElementById("stockQty").value = "";
+    document.getElementById("buyPrice").value = "";
+    document.getElementById("currentPrice").value = "";
+}
+
+function deleteStock(index) {
+
+    holdings.splice(index, 1);
+    saveHoldings();
+    displayPortfolio();
+}
+
+function displayPortfolio() {
+
+    let invested = 0;
+    let currentValue = 0;
+
+    let list = document.getElementById("holdingList");
+
+    list.innerHTML = "";
+
+    holdings.forEach((stock, index) => {
+
+        let investment = stock.qty * stock.buy;
+        let value = stock.qty * stock.current;
+        let profit = value - investment;
+
+        invested += investment;
+        currentValue += value;
+
+        let div = document.createElement("div");
+        div.className = "holding";
+
+        let details = document.createElement("span");
+        details.textContent =
+            stock.name + " | " + stock.qty + " shares | " +
+            money(investment) + " invested | " +
+            money(value) + " current value | " +
+            money(profit) + " P/L";
+
+        let button = document.createElement("button");
+        button.className = "delete-btn";
+        button.textContent = "Remove";
+        button.onclick = () => deleteStock(index);
+
+        div.appendChild(details);
+        div.appendChild(button);
+
+        list.appendChild(div);
+    });
+
+    let totalProfit = currentValue - invested;
+
+    let summary = document.getElementById("portfolioSummary");
+    summary.style.display = "block";
+
+    summary.innerHTML = `
+        <strong>Total Invested:</strong> ${money(invested)}<br>
+        <strong>Current Value:</strong> ${money(currentValue)}<br>
+        <strong>Overall Profit / Loss:</strong>
+        <span class="${totalProfit >= 0 ? 'positive' : 'negative'}">
+            ${money(totalProfit)}
+        </span>
+    `;
+}
+
+displayPortfolio();
+
+
+// PROFIT AND LOSS CALCULATOR
+
+function calculatePnL() {
+
+    let buy = getNumber("pBuy");
+    let sell = getNumber("pSell");
+    let qty = getNumber("pQty");
+
+    if (!validPositive(buy, sell, qty) || !Number.isInteger(qty)) {
+        alert("Please enter valid buying price, selling price and share quantity.");
+        return;
+    }
+
+    let investment = buy * qty;
+    let selling = sell * qty;
+    let profit = selling - investment;
+
+    let result = document.getElementById("pnlResult");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <strong>Buying Value:</strong> ${money(investment)}<br>
+        <strong>Selling Value:</strong> ${money(selling)}<br>
+        <strong>Result:</strong>
+        <span class="${profit >= 0 ? 'positive' : 'negative'}">
+            ${profit >= 0 ? "Profit: " : "Loss: "}${money(Math.abs(profit))}
+        </span>
+    `;
+}
+
+
+// BROKERAGE CALCULATOR
+
+function calculateBrokerage() {
+
+    let buy = getNumber("buyValue");
+    let sell = getNumber("sellValue");
+    let rate = getNumber("brokerRate");
+    let cap = getNumber("brokerCap");
+    let other = getNumber("otherCharges");
+
+    if (!Number.isFinite(buy) || buy <= 0 ||
+        !Number.isFinite(sell) || sell <= 0 ||
+        !Number.isFinite(rate) || rate < 0 ||
+        !Number.isFinite(cap) || cap < 0 ||
+        !Number.isFinite(other) || other < 0) {
+        alert("Please enter valid transaction values and charges.");
+        return;
+    }
+
+    let buyBrokerage = Math.min(buy * rate / 100, cap);
+    let sellBrokerage = Math.min(sell * rate / 100, cap);
+
+    let totalBrokerage = buyBrokerage + sellBrokerage;
+    let totalCharges = totalBrokerage + other;
+
+    let result = document.getElementById("brokerResult");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <strong>Buy Brokerage:</strong> ${money(buyBrokerage)}<br>
+        <strong>Sell Brokerage:</strong> ${money(sellBrokerage)}<br>
+        <strong>Total Brokerage:</strong> ${money(totalBrokerage)}<br>
+        <strong>Other Charges Entered:</strong> ${money(other)}<br>
+        <strong>Estimated Total Charges:</strong> ${money(totalCharges)}<br>
+        <strong>Profit Before Charges:</strong> ${money(sell - buy)}<br>
+        <strong>Profit After Entered Charges:</strong>
+        <span class="${sell - buy - totalCharges >= 0 ? 'positive' : 'negative'}">
+            ${money(sell - buy - totalCharges)}
+        </span>
+    `;
+}
+
+</script>
+
+</body>
+</html>

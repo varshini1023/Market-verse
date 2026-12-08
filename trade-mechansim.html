@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trade Mechanics | MarketVerse</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .trade-container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .trade-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .trade-header h1 {
+            color: #00e6a0;
+            font-size: 38px;
+        }
+
+        .trade-header p {
+            color: #ccc;
+            font-size: 17px;
+        }
+
+        .trade-card {
+            background: #101b2d;
+            border: 1px solid #263b50;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .trade-card h2 {
+            color: #00e6a0;
+            margin-bottom: 12px;
+        }
+
+        .trade-card p {
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .trade-example {
+            background: #17283b;
+            padding: 12px 15px;
+            border-left: 3px solid #00e6a0;
+            border-radius: 5px;
+            margin-top: 12px;
+            color: #eee;
+        }
+
+        .example-box {
+            background: #101b2d;
+            border: 1px solid #00e6a0;
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 35px;
+        }
+
+        .example-box h2 {
+            color: #00e6a0;
+        }
+
+        .example-box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .example-box th,
+        .example-box td {
+            padding: 12px;
+            border-bottom: 1px solid #34465a;
+            text-align: left;
+            color: #eee;
+        }
+
+        .profit {
+            color: #00e6a0 !important;
+        }
+
+        .loss {
+            color: #ff7373 !important;
+        }
+
+        .trade-note {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 25px;
+            color: #00e6a0;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #00ffff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="trade-container">
+
+    <div class="trade-header">
+        <h1>Trade Mechanics</h1>
+        <p>Understand how stock orders work and how traders manage their buying and selling decisions.</p>
+    </div>
+
+    <!-- 1 -->
+    <div class="trade-card">
+        <h2>1. Market Order</h2>
+        <p><strong>Meaning:</strong> An order to buy or sell a stock immediately at the best available market price.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> A stock is trading around ₹500. You place a market buy order, and it executes at the available price.
+        </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="trade-card">
+        <h2>2. Limit Order</h2>
+        <p><strong>Meaning:</strong> An order where you decide the maximum price you will pay to buy or the minimum price you will accept to sell.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> A stock is trading at ₹500. You place a buy limit order at ₹480. Your order can execute at ₹480 or lower, if a seller is available.
+        </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="trade-card">
+        <h2>3. Stop-Loss</h2>
+        <p><strong>Meaning:</strong> A stop-loss helps limit your loss by activating an exit order when the stock reaches a specified trigger price.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> You buy a stock at ₹500 and set a stop-loss trigger at ₹480. When the price reaches ₹480, your exit order is activated.
+        </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="trade-card">
+        <h2>4. Trigger Price</h2>
+        <p><strong>Meaning:</strong> The price at which a stop-loss or other conditional order gets activated.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> You set a stop-loss trigger at ₹480. When the stock reaches ₹480, the order gets activated.
+        </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="trade-card">
+        <h2>5. Target Price</h2>
+        <p><strong>Meaning:</strong> The price at which you plan to sell your stock and book a profit.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> You buy a stock at ₹500 and set a target of ₹550. If you sell at ₹550, you make ₹50 gross profit per share.
+        </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="trade-card">
+        <h2>6. GTT Order</h2>
+        <p><strong>Meaning:</strong> GTT (Good Till Triggered) lets you set a future price condition through your broker.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> A stock is currently at ₹500. You set a GTT buy condition at ₹450. If the condition is reached, your broker attempts to place the order.
+        </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="trade-card">
+        <h2>7. Trailing Stop-Loss</h2>
+        <p><strong>Meaning:</strong> A stop-loss that moves upward as the stock price rises, helping protect some of your gains.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> You buy at ₹500 and set a trailing stop-loss ₹20 below the market price. If the stock rises to ₹550, the stop-loss can move up to ₹530.
+        </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="trade-card">
+        <h2>8. Stop-Loss Market vs Stop-Loss Limit</h2>
+        <p><strong>Stop-Loss Market (SL-M):</strong> Once triggered, a market order is placed to exit at the best available price, where supported.</p>
+        <p><strong>Stop-Loss Limit (SL-L):</strong> Once triggered, a limit order is placed at your specified limit price.</p>
+        <div class="trade-example">
+            <strong>Example:</strong> Your trigger price is ₹480. For an SL-L order, you may set a limit price of ₹478. After activation, the order can sell at ₹478 or higher, but execution is not guaranteed.
+        </div>
+    </div>
+
+    <!-- Practical Example -->
+    <div class="example-box">
+        <h2>Practical Example: Plan Your Trade</h2>
+        <p>Suppose you buy 10 shares of a company at ₹500 each.</p>
+
+        <table>
+            <tr>
+                <th>Details</th>
+                <th>Price</th>
+            </tr>
+            <tr>
+                <td>Buying Price</td>
+                <td>₹500</td>
+            </tr>
+            <tr>
+                <td>Stop-Loss</td>
+                <td>₹480</td>
+            </tr>
+            <tr>
+                <td>Target Price</td>
+                <td>₹550</td>
+            </tr>
+        </table>
+
+        <p class="profit"><strong>If sold at ₹550:</strong> ₹500 gross profit.</p>
+        <p class="loss"><strong>If sold at ₹480:</strong> ₹200 gross loss.</p>
+
+        <p class="trade-note">
+            Note: These calculations exclude brokerage, taxes and other charges.
+            A stop-loss trigger does not guarantee execution at that exact price.
+            GTT and other order features depend on your broker.
+        </p>
+    </div>
+
+    <center>
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </center>
+
+</div>
+
+</body>
+</html>
